@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Al-Makawi</title>
+<meta name="description" content="CS student at Mutah University. I break things to understand them.">
+<meta property="og:title" content="Mohammad Al-Makawi">
+<meta property="og:description" content="CS student. I break things to understand them.">
+<meta property="og:image" content="https://mohammad-almakawi.github.io/me.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23141210'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23f2a541' text-anchor='middle'>m</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #141210;
+    --panel: #1c1a17;
+    --line: #2e2a25;
+    --text: #ece6dc;
+    --muted: #9a9187;
+    --accent: #f2a541;
+    --p1: #f2a541;
+    --p2: #6fb3b8;
+    --p3: #d1708f;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.65 "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent); color: var(--bg); }
+  a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+
+  main { max-width: 760px; margin: 0 auto; padding: 72px 24px 48px; }
+
+  nav { display: flex; justify-content: space-between; align-items: center;
+        font: 13px var(--mono); color: var(--muted); margin-bottom: 88px; }
+  nav .links a { margin-left: 20px; text-decoration: none; }
+
+  header { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
+  .hello { font: 13px var(--mono); color: var(--accent); margin-bottom: 14px; }
+  h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(40px, 7vw, 64px);
+       line-height: 1.02; letter-spacing: -0.02em; }
+  .tag { color: var(--muted); margin-top: 18px; max-width: 440px; }
+  .tag em { color: var(--text); font-style: normal; border-bottom: 1px dashed var(--muted); }
+  .photo { width: 132px; height: 132px; border-radius: 50%; object-fit: cover;
+           filter: grayscale(.15) contrast(1.05); border: 1px solid var(--line);
+           transform: rotate(3deg); transition: transform .4s; }
+  .photo:hover { transform: rotate(-2deg) scale(1.03); }
+
+  section { margin-top: 96px; }
+  h2 { font: 600 13px var(--mono); text-transform: lowercase; color: var(--muted);
+       letter-spacing: .04em; margin-bottom: 22px; display: flex; gap: 12px; align-items: center; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .project { background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+             padding: 28px; }
+  .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .project h3 { font-family: "Fraunces", serif; font-size: 26px; font-weight: 600; }
+  .project .meta { font: 12px var(--mono); color: var(--muted); }
+  .project p { color: var(--muted); margin: 10px 0 22px; }
+
+  /* the little live scheduler */
+  .sim { border-top: 1px dashed var(--line); padding-top: 20px; }
+  .sim-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+             font: 12px var(--mono); color: var(--muted); flex-wrap: wrap; gap: 8px; }
+  .algos button { font: 12px var(--mono); background: none; color: var(--muted);
+                  border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px;
+                  margin-right: 6px; cursor: pointer; transition: all .2s; }
+  .algos button.on, .algos button:hover { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+  .gantt { position: relative; height: 44px; background: #0f0e0c; border-radius: 8px; overflow: hidden; }
+  .block { position: absolute; top: 0; bottom: 0; display: grid; place-items: center;
+           font: 600 12px var(--mono); color: #141210; width: 0;
+           transition: width .45s cubic-bezier(.3,.7,.3,1); white-space: nowrap; overflow: hidden;
+           border-right: 2px solid #0f0e0c; }
+  .ticks { position: relative; height: 20px; font: 11px var(--mono); color: var(--muted); }
+  .ticks span { position: absolute; transform: translateX(-50%); top: 4px; }
+  .avg { margin-top: 6px; font: 12px var(--mono); color: var(--muted); }
+  .avg b { color: var(--accent); font-weight: 600; }
+
+  .project .links { margin-top: 22px; font: 13px var(--mono); }
+  .project .links a { margin-right: 18px; }
+
+  .soon { margin-top: 16px; border: 1px dashed var(--line); border-radius: 14px; padding: 20px 28px;
+          color: var(--muted); font-size: 15px; }
+
+  .about p { margin-bottom: 14px; }
+  .about p:last-child { margin-bottom: 0; }
+  .stack { font: 13px var(--mono); color: var(--muted); margin-top: 22px; }
+  .stack span { color: var(--text); }
+
+  .contact { font-family: "Fraunces", serif; font-size: clamp(24px, 4vw, 32px); line-height: 1.3; }
+  .contact a { text-decoration-thickness: 1px; }
+
+  footer { margin-top: 96px; padding-top: 20px; border-top: 1px solid var(--line);
+           font: 12px var(--mono); color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 560px) {
+    main { padding-top: 40px; }
+    nav { margin-bottom: 56px; }
+    header { grid-template-columns: 1fr; }
+    .photo { order: -1; width: 96px; height: 96px; }
+    .project { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .block { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <span>~/makawi</span>
+    <span class="links">
+      <a href="#work">work</a>
+      <a href="#about">about</a>
+      <a href="#contact">contact</a>
+    </span>
+  </nav>
+
+  <header>
+    <div>
+      <div class="hello">// hey there</div>
+      <h1>Mohammad<br>Al-Makawi</h1>
+      <p class="tag">CS student at Mutah University, based in Amman.
+        I like figuring out <em>how things actually work</em>, usually by breaking them first.</p>
+    </div>
+    <img class="photo" src="me.jpg" alt="Mohammad Al-Makawi" width="132" height="132">
+  </header>
+
+  <section id="work">
+    <h2>work</h2>
+
+    <article class="project">
+      <div class="project-head">
+        <h3>CPU SchedLab</h3>
+        <span class="meta">python · team lead · 2026</span>
+      </div>
+      <p>A simulator that shows how an operating system decides which process runs next.
+        You give it processes, pick an algorithm, and it builds the timeline and the numbers.
+        Built with a team of five for our Operating Systems course. I wrote the core engine.</p>
+
+      <div class="sim" aria-label="small demo of the scheduler">
+        <div class="sim-top">
+          <span>same 3 processes, different algorithm →</span>
+          <span class="algos">
+            <button data-a="FCFS" class="on">FCFS</button><button data-a="SJF">SJF</button><button data-a="SRTF">SRTF</button>
+          </span>
+        </div>
+        <div class="gantt" id="gantt"></div>
+        <div class="ticks" id="ticks"></div>
+        <div class="avg">avg waiting time: <b id="avg">3.33</b></div>
+      </div>
+
+      <div class="links">
+        <a href="https://github.com/mohammad-almakawi/cpu-schedlab">source →</a>
+      </div>
+    </article>
+
+    <div class="soon">more projects on the way. this page grows as I do.</div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>about</h2>
+    <p>I'm studying Computer Science at Mutah University. What pulls me in is the layer under the
+      surface: what the OS is doing while your program runs, why one algorithm beats another,
+      what actually happens between pressing a key and seeing a letter.</p>
+    <p>Right now I'm learning by building small things and leading a team project for the first time,
+      which has taught me as much about people as about code.</p>
+    <p class="stack">writes: <span>Python · C++ · Java · JavaScript</span> &nbsp;·&nbsp; uses: <span>Git · Linux · VS Code</span></p>
+  </section>
+
+  <section id="contact">
+    <h2>contact</h2>
+    <p class="contact">Want to build something or just say hi?<br>
+      <a href="mailto:mo01.makawi@gmail.com">mo01.makawi@gmail.com</a></p>
+  </section>
+
+  <footer>
+    <span>© 2026 Mohammad Al-Makawi</span>
+    <a href="https://github.com/mohammad-almakawi">github</a>
+  </footer>
+</main>
+
+<script>
+  // P1(0,5) P2(1,3) P3(2,1), the example from our project proposal
+  const runs = {
+    FCFS: [["P1",0,5],["P2",5,8],["P3",8,9]],
+    SJF:  [["P1",0,5],["P3",5,6],["P2",6,9]],
+    SRTF: [["P1",0,1],["P2",1,2],["P3",2,3],["P2",3,5],["P1",5,9]],
+  };
+  const avg = { FCFS: "3.33", SJF: "2.67", SRTF: "1.67" };
+  const color = { P1: "var(--p1)", P2: "var(--p2)", P3: "var(--p3)" };
+  const total = 9;
+  const gantt = document.getElementById("gantt");
+  const ticks = document.getElementById("ticks");
+
+  function draw(name) {
+    gantt.innerHTML = ""; ticks.innerHTML = "";
+    const marks = new Set([0]);
+    runs[name].forEach(([pid, s, e], i) => {
+      const b = document.createElement("div");
+      b.className = "block";
+      b.style.left = (s / total * 100) + "%";
+      b.style.background = color[pid];
+      b.textContent = pid;
+      gantt.appendChild(b);
+      setTimeout(() => b.style.width = ((e - s) / total * 100) + "%", 120 * i + 30);
+      marks.add(e);
+    });
+    marks.forEach(t => {
+      const s = document.createElement("span");
+      s.style.left = Math.min(Math.max(t / total * 100, 1.5), 98.5) + "%";
+      s.textContent = t;
+      ticks.appendChild(s);
+    });
+    document.getElementById("avg").textContent = avg[name];
+  }
+
+  document.querySelectorAll(".algos button").forEach(btn => btn.onclick = () => {
+    document.querySelectorAll(".algos button").forEach(x => x.classList.remove("on"));
+    btn.classList.add("on");
+    draw(btn.dataset.a);
+  });
+  draw("FCFS");
+</script>
+</body>
+</html>
